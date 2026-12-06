@@ -1,0 +1,64 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+desktop.ini
+Thumbs.db
+
+# Unrelated workspace folders (keep only Smart Traffic Camera files)
+DATASETS/
+NOTEBOOKS/
+YOLOv8/
+IMAGES/
+Videos/
+
+# Datasets (re-download via Roboflow in the training notebooks)
+helmet-motorcycle--3/
+Motorcycle-helmet-1/
+merged_helmet_dataset/
+Helmet-Detection-7/
+two_wheeler_yolo_split/
+
+License-Plate-Recognition-13/*
+!License-Plate-Recognition-13/best.pt
+!License-Plate-Recognition-13/data.yaml
+!License-Plate-Recognition-13/README.roboflow.txt
+
+# Pretrained YOLO base weights (auto-downloaded by ultralytics)
+yolov8*.pt
+yolo*.pt
+
+# Runtime outputs
+saved_plates/
+vehicle_log.csv
+vehicle_log_backup.csv
+
+# Training/val runs: ignore everything except final helmet weights & key result plots
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/train-6/
+runs/detect/train-6/*
+!runs/detect/train-6/weights/
+runs/detect/train-6/weights/*
+!runs/detect/train-6/weights/best.pt
+!runs/detect/train-6/args.yaml
+!runs/detect/train-6/results.csv
+!runs/detect/train-6/results.png
+!runs/detect/train-6/confusion_matrix_normalized.png
+!runs/detect/train-6/BoxPR_curve.png
+
+!runs/detect/val-5/
+runs/detect/val-5/*
+!runs/detect/val-5/confusion_matrix_normalized.png
+!runs/detect/val-5/BoxPR_curve.png
+
+!runs/detect/val-8/
+runs/detect/val-8/*
+!runs/detect/val-8/confusion_matrix_normalized.png
+!runs/detect/val-8/BoxPR_curve.png

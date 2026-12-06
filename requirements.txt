@@ -1,0 +1,22 @@
+# Core detection, tracking, and vision
+ultralytics>=8.3.0
+opencv-python>=4.10.0
+numpy>=1.26.0
+supervision>=0.25.0
+lap>=0.5.12
+
+# PyTorch (install the CUDA build matching your GPU/driver from pytorch.org)
+torch>=2.4.0
+torchvision>=0.19.0
+
+# License plate OCR (use onnxruntime instead of onnxruntime-gpu if running on CPU)
+fast-plate-ocr>=1.1.0
+onnxruntime-gpu>=1.18.0
+
+# Data logging, plotting, and dataset tooling
+pandas>=2.2.0
+matplotlib>=3.9.0
+Pillow>=10.4.0
+PyYAML>=6.0.2
+roboflow>=1.1.50
+jupyter>=1.0.0
