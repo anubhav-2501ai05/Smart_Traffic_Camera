@@ -35,6 +35,7 @@ yolo*.pt
 
 # Runtime outputs
 saved_plates/
+output_videos/
 vehicle_log.csv
 vehicle_log_backup.csv
 

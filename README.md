@@ -6,6 +6,16 @@ Tested on an **NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)** at **23.8 FPS av
 
 ---
 
+## Demo
+
+![Smart Traffic Camera Demo](demo/demo_preview.gif)
+
+- Full annotated output video (20.8 s, H.264): [`demo/demo_output.mp4`](demo/demo_output.mp4)
+- **Red box (`NO HELMET`)**: Confirmed two-wheeler helmet violation (`2+` detections)
+- **Blue/cyan plate box**: Optical-flow-tracked license plate refreshed every 12 frames
+
+---
+
 ## What It Does
 
 1. **Vehicle Detection & Tracking** — Detects bicycles, cars, motorcycles, buses, and trucks with `yolov8s.pt` + ByteTrack (`persist=True`) and assigns each vehicle a persistent `vehicle_id`.
@@ -105,6 +115,19 @@ Inference speed during validation: `1.8 ms` preprocess, `3.6 ms` inference, `1.4
 | :---: | :---: | :---: |
 | ![Helmet Training Curves](runs/detect/train-6/results.png) | ![Helmet Confusion Matrix](runs/detect/val-5/confusion_matrix_normalized.png) | ![Plate Confusion Matrix](runs/detect/val-8/confusion_matrix_normalized.png) |
 
+### Sample Plate & Violation Captures
+
+High-resolution crops automatically extracted from native frames via `crop_orig()` and saved under `demo/samples/`:
+
+| Capture | Vehicle / Event | Detector Conf | OCR Output (`fast-plate-ocr`) | Readable Plate / Notes |
+| :---: | :--- | :---: | :--- | :--- |
+| <img src="demo/samples/plate_DL4CAS5490_car.png" width="180" alt="DL4CAS5490"> | Car (`id259`) | — | — | `DL4CAS5490` |
+| <img src="demo/samples/plate_DL13C3096_car.png" width="180" alt="DL13C3096"> | Car (`id1`) | `0.76` | `DL13309` | `DL13C3096` |
+| <img src="demo/samples/plate_MH01EM1749_cab.png" width="180" alt="MH01EM1749"> | Cab (`id111`) | `0.69` | `WH01EW174` | `MH01EM1749` (yellow commercial plate) |
+| <img src="demo/samples/plate_MH03EL3973_car.png" width="180" alt="MH03EL3973"> | Car (`id1214`) | `0.69` | `MWJEL977` | `MH03EL3973` |
+| <img src="demo/samples/plate_MH03EL7610_car.png" width="180" alt="MH03EL7610"> | Car (`id354`) | `0.69` | `M0001T` | `MH03EL7610` |
+| <img src="demo/samples/violation_id149_no_helmet.png" width="110" alt="No Helmet Violation"> | Motorcycle (`id149`) | — | — | `NO HELMET` fallback rider evidence (pillion unhelmeted) |
+
 ---
 
 ## Project Structure
@@ -114,6 +137,10 @@ Inference speed during validation: `1.8 ms` preprocess, `3.6 ms` inference, `1.4
 ├── Smart_Traffic_Camera.ipynb            # Main multi-model pipeline + model evaluations
 ├── Helmet_Detection.ipynb                # Roboflow dataset download, merge, and helmet model training
 ├── Number_plate_Detection.ipynb          # Plate dataset setup and inference testing
+├── demo/
+│   ├── demo_preview.gif                  # Inline README preview (ID:149 NO HELMET + plate tracking)
+│   ├── demo_output.mp4                   # Full 20.8s annotated H.264 demo video
+│   └── samples/                          # Curated plate crops & helmet violation capture
 ├── runs/
 │   └── detect/
 │       ├── train-6/weights/best.pt       # Trained YOLOv8n helmet detector
@@ -129,7 +156,7 @@ Inference speed during validation: `1.8 ms` preprocess, `3.6 ms` inference, `1.4
 └── LICENSE
 ```
 
-*(Base weights like `yolov8s.pt` / `yolov8n.pt`, raw Roboflow image folders, test videos, and generated logs/crops in `saved_plates/` are excluded via `.gitignore`.)*
+*(Base weights like `yolov8s.pt` / `yolov8n.pt`, raw Roboflow image folders, test videos, raw `output_videos/`, and generated logs/crops in `saved_plates/` are excluded via `.gitignore`.)*
 
 ---
 
